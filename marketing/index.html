@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Smart POS Manager — offline-first Mac POS, inventory, customer credit, and reports for bakeries, retail, cafés, and small businesses." />
+  <meta name="keywords" content="Mac POS, point of sale, inventory software, bakery POS, retail POS, offline POS, small business, cash register, stock management" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="Smart POS Manager — Point of Sale for Mac" />
+  <meta property="og:description" content="Fast checkout, real inventory, credit sales, and Excel/PDF reports. Built for shops that need reliability on the floor." />
+  <meta property="og:type" content="website" />
+  <title>Smart POS Manager — Point of Sale &amp; Inventory for Mac</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --radius: 14px;
+      --max: 960px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9375rem;
+    }
+    .nav strong { font-weight: 600; letter-spacing: -0.02em; }
+    .nav a { color: var(--muted); }
+    .hero {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 55%, #1e293b 100%);
+      color: #f1f5f9;
+      padding: 2.5rem 1.25rem 3.25rem;
+    }
+    .hero-inner { max-width: var(--max); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero .lead {
+      margin: 0 0 1.5rem;
+      font-size: 1.125rem;
+      color: #cbd5e1;
+      max-width: 38rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      background: #fff;
+      color: #0f172a !important;
+      text-decoration: none !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+    .btn:hover { filter: brightness(1.05); color: #0f172a !important; }
+    .btn-secondary {
+      background: transparent;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(226, 232, 240, 0.35);
+      box-shadow: none;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.06); color: #fff !important; }
+    main { max-width: var(--max); margin: -2rem auto 0; padding: 0 1.25rem 3rem; position: relative; z-index: 1; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .feature {
+      padding: 1.1rem 1.15rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+    }
+    .feature h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+    .muted { color: var(--muted); font-size: 0.9375rem; }
+    ul.check { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+    ul.check li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin: 0.45rem 0;
+      font-size: 0.96875rem;
+      color: var(--muted);
+    }
+    ul.check li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <strong>Smart POS Manager</strong>
+    <a href="../">Support</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Mac · Small business · Offline-first</span>
+      <h1>Run the register and your inventory from one calm, fast app.</h1>
+      <p class="lead">
+        Smart POS Manager helps bakeries, retail counters, cafés, and service businesses ring sales, watch stock, manage customer credit, and export clear reports—without fighting the internet on every transaction.
+      </p>
+      <div class="cta-row">
+        <!-- Set href to your App Store product URL (App Store Connect → App → App Information → Apple ID / View on App Store). -->
+        <a class="btn" href="https://apps.apple.com/us/app/smart-pos-manager/id6761764673">Download on the Mac App Store</a>
+        <a class="btn btn-secondary" href="mailto:topsol.org@gmail.com">Help &amp; support</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="why">
+      <h2 id="why">Why teams choose Smart POS Manager</h2>
+      <div class="grid grid-3">
+        <div class="feature">
+          <h3>Speed at checkout</h3>
+          <p>Cart-based sales, discounts, barcode-friendly workflows, and payment options that match how you actually collect money.</p>
+        </div>
+        <div class="feature">
+          <h3>Inventory that stays honest</h3>
+          <p>Stock moves with sales and returns; production-friendly flows for items you make in-house; low-stock signals before shelves go empty.</p>
+        </div>
+        <div class="feature">
+          <h3>Credit without chaos</h3>
+          <p>Customer profiles, credit orders, and payment tracking so “on account” does not mean “unknown balance.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="features">
+      <h2 id="features">Everything you need for day-to-day operations</h2>
+      <ul class="check">
+        <li>Point of sale with receipts and practical printing options for thermal-style output (where supported).</li>
+        <li>Products, categories, pricing, and images for a clear catalog your staff can trust.</li>
+        <li>Cash in and out with categories—see what happened today, not just the closing total.</li>
+        <li>Reports in common business formats (including Excel and PDF) for owners and accountants.</li>
+        <li>Optional workflows for Google Drive uploads when you want cloud copies of reports—only when you configure it.</li>
+        <li>Multi-computer mode on your local network when you outgrow a single register (LAN / server–client style setup).</li>
+      </ul>
+      <p class="muted" style="margin-top:1rem;">
+        Exact features depend on your business type and app version; see the Mac App Store listing for the latest capabilities.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="who">
+      <h2 id="who">Built for how you work</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Retail</h3>
+          <p>Buy and sell with inventory tuned for shelf and counter businesses.</p>
+        </div>
+        <div class="feature">
+          <h3>Manufacturing &amp; bakeries</h3>
+          <p>Production-aware flows for items you prepare fresh every day.</p>
+        </div>
+        <div class="feature">
+          <h3>Food service</h3>
+          <p>Structured for fast-moving menus and steady foot traffic.</p>
+        </div>
+        <div class="feature">
+          <h3>Service businesses</h3>
+          <p>Keep sales, customers, and cash visibility aligned in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="trust">
+      <h2 id="trust">Your data, on your Mac</h2>
+      <p class="muted" style="margin:0;">
+        Smart POS Manager is designed for local-first operation: your operational database stays on your systems. Optional online features are just that—optional—and only run when you turn them on. For App Store purchases, Apple handles payment and standard customer flows.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://apps.apple.com/us/app/smart-pos-manager/id6761764673">Mac App Store</a> · <a href="mailto:topsol.org@gmail.com">Support</a></p>
+    <p>&copy; <span id="y"></span> Smart POS Manager</p>
+  </footer>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
